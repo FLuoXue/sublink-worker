@@ -280,7 +280,7 @@ export function parseUrlParams(url) {
 
 	let name = fragmentParts.length > 0 ? fragmentParts.join('#') : '';
 	try {
-		name = decodeURIComponent(name);
+		name = decodeURIComponent(name).trim();
 	} catch (error) { };
 
 	return { addressPart, params, name };
