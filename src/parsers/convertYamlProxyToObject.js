@@ -205,6 +205,7 @@ export function convertYamlProxyToObject(p) {
                 server_port: parseInt(p.port),
                 password: p.password,
                 tls,
+                ech_opts: p['ech-opts'],
                 obfs: Object.keys(obfs).length > 0 ? obfs : undefined,
                 auth: p.auth,
                 recv_window_conn: p['recv-window-conn'],

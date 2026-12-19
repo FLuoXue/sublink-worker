@@ -37,6 +37,7 @@ export function parseHysteria2(url) {
         server_port: port,
         password: password,
         tls,
+        ech_opts: params.ech ? { enable: true, config: params.ech } : undefined,
         obfs: Object.keys(obfs).length > 0 ? obfs : undefined,
         auth: params.auth,
         recv_window_conn: params.recv_window_conn,

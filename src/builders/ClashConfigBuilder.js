@@ -234,6 +234,7 @@ export class ClashConfigBuilder extends BaseConfigBuilder {
                     'obfs-password': proxy.obfs?.password,
                     password: proxy.password,
                     auth: proxy.auth,
+                    ...(proxy.ech_opts ? { 'ech-opts': proxy.ech_opts } : {}),
                     up: proxy.up,
                     down: proxy.down,
                     'recv-window-conn': proxy.recv_window_conn,

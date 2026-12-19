@@ -181,6 +181,7 @@ export class SingboxConfigBuilder extends BaseConfigBuilder {
         if (sanitized.type === 'hysteria2') {
             // sing-box names port-hopping/bandwidth fields differently from the
             // share-link shape, and rejects unknown fields outright
+            delete sanitized.ech_opts;
             if (sanitized.ports) {
                 const ranges = String(sanitized.ports).split(',')
                     .map(range => range.trim().replace('-', ':'))
