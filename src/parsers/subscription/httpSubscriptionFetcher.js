@@ -78,7 +78,12 @@ function decodeContent(text) {
     }
 
     try {
-        const decodedText = decodeUriComponentIfNeeded(decodeBase64(base64Candidate));
+        const decodedBase64Text = decodeBase64(base64Candidate);
+        if (isPlainSubscriptionContent(decodedBase64Text)) {
+            return decodedBase64Text;
+        }
+
+        const decodedText = decodeUriComponentIfNeeded(decodedBase64Text);
         if (isPlainSubscriptionContent(decodedText)) {
             return decodedText;
         }
