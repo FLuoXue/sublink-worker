@@ -62,6 +62,11 @@ function normalizeBase64Candidate(text) {
  * @returns {string} - Decoded content
  */
 function decodeContent(text) {
+    const trimmedText = text.trim();
+    if (isPlainSubscriptionContent(trimmedText)) {
+        return trimmedText;
+    }
+
     const urlDecodedText = decodeUriComponentIfNeeded(text);
     if (isPlainSubscriptionContent(urlDecodedText)) {
         return urlDecodedText;
