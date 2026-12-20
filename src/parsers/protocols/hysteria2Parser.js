@@ -1,4 +1,4 @@
-import { parseServerInfo, parseUrlParams, createTlsConfig, parseMaybeNumber, parseArray, parseBool } from '../../utils.js';
+import { parseServerInfo, parseUrlParams, createTlsConfig, createEchOptions, parseMaybeNumber, parseArray, parseBool } from '../../utils.js';
 
 export function parseHysteria2(url) {
     const { addressPart, params, name } = parseUrlParams(url);
@@ -37,7 +37,7 @@ export function parseHysteria2(url) {
         server_port: port,
         password: password,
         tls,
-        ech_opts: params.ech ? { enable: true, config: params.ech } : undefined,
+        ech_opts: createEchOptions(params.ech),
         obfs: Object.keys(obfs).length > 0 ? obfs : undefined,
         auth: params.auth,
         recv_window_conn: params.recv_window_conn,

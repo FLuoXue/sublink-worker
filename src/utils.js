@@ -316,6 +316,26 @@ export function createTlsConfig(params) {
 	return tls;
 }
 
+export function createEchOptions(value) {
+	if (!value) return undefined;
+	if (typeof value === 'object') {
+		const nestedOptions = value.config ? createEchOptions(value.config) : undefined;
+		return {
+			enable: value.enable ?? true,
+			config: nestedOptions?.config,
+			query_server_name: value['query-server-name'] || value.query_server_name || nestedOptions?.query_server_name
+		};
+	}
+
+	const echValue = String(value);
+	const dynamicConfig = echValue.match(/^([^+]+)\+(?:https?|h2c|udp):\/\//i);
+	if (dynamicConfig) {
+		return { enable: true, query_server_name: dynamicConfig[1] };
+	}
+
+	return { enable: true, config: echValue };
+}
+
 // Xray renamed splithttp to xhttp; mihomo only knows the new name.
 const TRANSPORT_TYPE_ALIASES = {
 	splithttp: 'xhttp'

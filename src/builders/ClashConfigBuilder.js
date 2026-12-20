@@ -40,6 +40,15 @@ function supportsMrsFormat(userAgent) {
     return true;
 }
 
+function buildClashEchOptions(options) {
+    if (!options) return undefined;
+    return {
+        enable: options.enable ?? true,
+        ...(options.config ? { config: options.config } : {}),
+        ...(options.query_server_name ? { 'query-server-name': options.query_server_name } : {})
+    };
+}
+
 function getClashUdpValue(proxy, defaultEnabled = true) {
     if (typeof proxy?.udp !== 'undefined') {
         return proxy.udp;
@@ -212,7 +221,7 @@ export class ClashConfigBuilder extends BaseConfigBuilder {
                         'short-id': proxy.tls.reality.short_id,
                         ...(proxy.tls.reality.support_x25519mlkem768 ? { 'support-x25519mlkem768': true } : {}),
                     } : undefined,
-                    ...(proxy.ech_opts ? { 'ech-opts': proxy.ech_opts } : {}),
+                    ...(proxy.ech_opts ? { 'ech-opts': buildClashEchOptions(proxy.ech_opts) } : {}),
                     'grpc-opts': proxy.transport?.type === 'grpc' ? {
                         'grpc-service-name': proxy.transport.service_name,
                     } : undefined,
@@ -235,7 +244,7 @@ export class ClashConfigBuilder extends BaseConfigBuilder {
                     'obfs-password': proxy.obfs?.password,
                     password: proxy.password,
                     auth: proxy.auth,
-                    ...(proxy.ech_opts ? { 'ech-opts': proxy.ech_opts } : {}),
+                    ...(proxy.ech_opts ? { 'ech-opts': buildClashEchOptions(proxy.ech_opts) } : {}),
                     up: proxy.up,
                     down: proxy.down,
                     'recv-window-conn': proxy.recv_window_conn,

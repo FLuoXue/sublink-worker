@@ -1,5 +1,7 @@
 // Mihomo spreads transport settings across per-protocol `-opts` blocks; VLESS
 // and Trojan share the same shape.
+import { createEchOptions } from '../utils.js';
+
 const buildTransport = (network, p) => {
     if (network === 'ws') {
         const w = p['ws-opts'] || {};
@@ -134,7 +136,7 @@ export function convertYamlProxyToObject(p) {
                 uuid: p.uuid,
                 tcp_fast_open: typeof p['fast-open'] !== 'undefined' ? !!p['fast-open'] : false,
                 tls,
-                ech_opts: p['ech-opts'],
+                ech_opts: createEchOptions(p['ech-opts']),
                 transport,
                 network: transport?.type || 'tcp',
                 flow: p.flow ?? undefined,
@@ -206,7 +208,7 @@ export function convertYamlProxyToObject(p) {
                 server_port: parseInt(p.port),
                 password: p.password,
                 tls,
-                ech_opts: p['ech-opts'],
+                ech_opts: createEchOptions(p['ech-opts']),
                 obfs: Object.keys(obfs).length > 0 ? obfs : undefined,
                 auth: p.auth,
                 recv_window_conn: p['recv-window-conn'],
