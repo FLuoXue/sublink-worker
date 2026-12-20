@@ -212,6 +212,7 @@ export class ClashConfigBuilder extends BaseConfigBuilder {
                         'short-id': proxy.tls.reality.short_id,
                         ...(proxy.tls.reality.support_x25519mlkem768 ? { 'support-x25519mlkem768': true } : {}),
                     } : undefined,
+                    ...(proxy.ech_opts ? { 'ech-opts': proxy.ech_opts } : {}),
                     'grpc-opts': proxy.transport?.type === 'grpc' ? {
                         'grpc-service-name': proxy.transport.service_name,
                     } : undefined,

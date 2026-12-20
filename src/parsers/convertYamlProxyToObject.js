@@ -134,6 +134,7 @@ export function convertYamlProxyToObject(p) {
                 uuid: p.uuid,
                 tcp_fast_open: typeof p['fast-open'] !== 'undefined' ? !!p['fast-open'] : false,
                 tls,
+                ech_opts: p['ech-opts'],
                 transport,
                 network: transport?.type || 'tcp',
                 flow: p.flow ?? undefined,

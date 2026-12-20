@@ -167,6 +167,7 @@ export class SingboxConfigBuilder extends BaseConfigBuilder {
         // Post-quantum VLESS `encryption` is a mihomo/Xray option that sing-box
         // rejects as an unknown field.
         delete sanitized.encryption;
+        delete sanitized.ech_opts;
 
         // sing-box negotiates X25519MLKEM768 on its own; the mihomo-only flag
         // would be rejected as an unknown reality option.
@@ -181,7 +182,6 @@ export class SingboxConfigBuilder extends BaseConfigBuilder {
         if (sanitized.type === 'hysteria2') {
             // sing-box names port-hopping/bandwidth fields differently from the
             // share-link shape, and rejects unknown fields outright
-            delete sanitized.ech_opts;
             if (sanitized.ports) {
                 const ranges = String(sanitized.ports).split(',')
                     .map(range => range.trim().replace('-', ':'))

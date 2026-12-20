@@ -28,6 +28,7 @@ export function parseVless(url) {
         uuid: decodeURIComponent(uuid),
         tcp_fast_open: false,
         tls,
+        ech_opts: params.ech ? { enable: true, config: params.ech } : undefined,
         transport,
         flow: params.flow ?? undefined,
         alpn: parseArray(params.alpn),
